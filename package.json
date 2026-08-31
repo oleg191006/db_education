@@ -1,0 +1,39 @@
+{
+  "name": "ticketa",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Платформа продажу квитків — навчальний проєкт для глибокого опанування PostgreSQL без ORM",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "tools/migrate",
+    "api"
+  ],
+  "scripts": {
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d postgres",
+    "db:logs": "docker compose logs -f postgres",
+    "db:psql": "docker compose exec postgres psql -U postgres -d ticketa",
+    "db:psql:app": "docker compose exec postgres psql -U ticketa_app -d ticketa",
+    "db:psql:migrator": "docker compose exec postgres psql -U ticketa_migrator -d ticketa",
+    "migrate": "tsx tools/migrate/src/index.ts",
+    "migrate:up": "tsx tools/migrate/src/index.ts up",
+    "migrate:down": "tsx tools/migrate/src/index.ts down",
+    "migrate:status": "tsx tools/migrate/src/index.ts status",
+    "migrate:verify": "tsx tools/migrate/src/index.ts verify",
+    "migrate:new": "tsx tools/migrate/src/index.ts create",
+    "check:privileges": "docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U ticketa_app -d ticketa -f /work/db/checks/privileges.sql",
+    "api:dev": "npm run dev --workspace @ticketa/api",
+    "sql:types": "npm run sql:types --workspace @ticketa/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "api:build": "npm run build --workspace @ticketa/api",
+    "api:start": "npm run start --workspace @ticketa/api",
+    "test:smoke": "npm run test:smoke --workspace @ticketa/api"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
