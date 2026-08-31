@@ -1,0 +1,19 @@
+{
+  "name": "@ticketa/migrate",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Міграційний раннер Ticketa: реєстр версій, advisory-лок, транзакція на файл",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "typescript": "^5.7.2"
+  }
+}

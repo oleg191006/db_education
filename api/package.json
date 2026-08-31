@@ -1,0 +1,34 @@
+{
+  "name": "@ticketa/api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Ticketa API — NestJS поверх сирого SQL, без ORM",
+  "scripts": {
+    "dev": "nest start --watch",
+    "build": "nest build",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "sql:types": "node scripts/pgtyped.mjs",
+    "sql:watch": "node scripts/pgtyped.mjs --watch",
+    "test:smoke": "node test/smoke.mjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.1",
+    "@nestjs/core": "^11.0.1",
+    "@nestjs/platform-express": "^11.0.1",
+    "@pgtyped/runtime": "^2.4.2",
+    "pg": "^8.13.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.0",
+    "@nestjs/schematics": "^11.0.0",
+    "@pgtyped/cli": "^2.4.2",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "typescript": "^5.7.2"
+  }
+}
