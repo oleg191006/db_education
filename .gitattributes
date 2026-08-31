@@ -1,0 +1,7 @@
+# Скрипти, що виконуються всередині Linux-контейнерів, мусять мати LF.
+# CRLF тут ламає shebang і призводить до "bad interpreter".
+*.sh            text eol=lf
+db/init/**      text eol=lf
+db/migrations/** text eol=lf
+db/checks/**    text eol=lf
+*.sql           text eol=lf
